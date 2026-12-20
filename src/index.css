@@ -1728,6 +1728,57 @@ select {
   margin-top: 4px;
 }
 
+.receipt-qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.receipt-qr-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.receipt-qr-box {
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  display: inline-flex;
+}
+
+.image-upload-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-upload-group input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.image-upload-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.image-upload-preview {
+  margin-top: 8px;
+}
+
+.image-upload-preview img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
 /* ===========================
    RESPONSIVE & PRINT
 =========================== */

@@ -5,8 +5,7 @@ import {
   ReceiptText,
   BookOpenCheck,
   BarChart3,
-  Settings as SettingsIcon,
-  Hotel
+  Settings as SettingsIcon
 } from "lucide-react";
 
 import POS from "./pages/POS";

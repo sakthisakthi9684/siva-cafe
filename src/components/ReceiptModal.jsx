@@ -1,4 +1,5 @@
 import { Printer, X, CheckCircle2, ChefHat } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 
 const formatDateTime = (dateStr) => {
   if (!dateStr) return new Date().toLocaleString("en-IN");
@@ -24,9 +25,20 @@ export default function ReceiptModal({
   if (!order) return null;
 
   const isKot = mode === "kot";
+  const items = order.items || [];
+  const totalItems = items.length;
+  const totalQuantity = items.reduce(
+    (sum, item) => sum + (Number(item.quantity) || 0),
+    0
+  );
   const gstRate = Number(order.gst_rate ?? settings.gst_rate ?? 5);
   const halfGstRate = gstRate / 2;
   const halfGst = Number(order.gst || 0) / 2;
+  const feedbackUrl =
+    settings.feedback_url ||
+    `https://g.page/r/hotel-feedback?bill=${encodeURIComponent(
+      order.invoice_number || ""
+    )}`;
 
   const handlePrint = () => {
     window.print();
@@ -160,6 +172,12 @@ export default function ReceiptModal({
                 <div className="receipt-divider" />
                 <div className="receipt-totals">
                   <div>
+                    <span>Total Items / Qty</span>
+                    <span>
+                      {totalItems} item{totalItems === 1 ? "" : "s"} / {totalQuantity} qty
+                    </span>
+                  </div>
+                  <div>
                     <span>Subtotal</span>
                     <span>₹{Number(order.subtotal || 0).toFixed(2)}</span>
                   </div>
@@ -210,6 +228,14 @@ export default function ReceiptModal({
                   <div>
                     <span>Status:</span>
                     <strong>{order.status}</strong>
+                  </div>
+                </div>
+
+                <div className="receipt-divider" />
+                <div className="receipt-qr-section">
+                  <p className="receipt-qr-label">Scan to Share Feedback</p>
+                  <div className="receipt-qr-box">
+                    <QRCodeSVG value={feedbackUrl} size={88} level="M" />
                   </div>
                 </div>
 

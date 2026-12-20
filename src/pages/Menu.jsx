@@ -6,7 +6,8 @@ import {
   Search,
   CheckCircle2,
   X,
-  FolderPlus
+  FolderPlus,
+  Upload
 } from "lucide-react";
 
 import {
@@ -111,6 +112,39 @@ export default function Menu() {
       status: product.status || "Available"
     });
     setModalOpen(true);
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Please select a valid image file");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 400;
+        let { width, height } = img;
+        if (width > maxSide || height > maxSide) {
+          const scale = Math.min(maxSide / width, maxSide / height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+        setForm((prev) => ({ ...prev, image: dataUrl }));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
   };
 
   const handleSaveProduct = async (e) => {
@@ -425,13 +459,40 @@ export default function Menu() {
               </div>
 
               <div className="form-group">
-                <label>Image URL (Optional)</label>
-                <input
-                  type="url"
-                  placeholder="https://..."
-                  value={form.image}
-                  onChange={(e) => setForm({ ...form, image: e.target.value })}
-                />
+                <label>Dish Image (Upload or URL)</label>
+                <div className="image-upload-group">
+                  <label className="btn-secondary image-upload-btn">
+                    <Upload size={15} />
+                    Upload Image
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      hidden
+                    />
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Or paste image URL (https://...)"
+                    value={form.image}
+                    onChange={(e) => setForm({ ...form, image: e.target.value })}
+                  />
+                  {form.image && (
+                    <button
+                      type="button"
+                      className="btn-danger-ghost btn-sm"
+                      onClick={() => setForm({ ...form, image: "" })}
+                      title="Remove image"
+                    >
+                      <X size={15} />
+                    </button>
+                  )}
+                </div>
+                {form.image && (
+                  <div className="image-upload-preview">
+                    <img src={form.image} alt="Dish preview" />
+                  </div>
+                )}
               </div>
 
               <div className="modal-actions">
